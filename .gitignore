@@ -1,0 +1,18 @@
+# Private: the key that signs the app, and copies of your own entries
+keys/
+*.keystore
+*.jks
+*.p12
+key.properties
+Daily entries*.txt
+*.pdf
+env.sh
+local.properties
+
+# Made by building and testing
+/tools/
+.gradle/
+.kotlin/
+build/
+*.apk
+__pycache__/

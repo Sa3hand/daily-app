@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layoutDirection="ltr"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/note"
+    android:clipToOutline="true">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="centerCrop" android:src="@drawable/waves" />
+    <ImageView android:layout_width="190dp" android:layout_height="190dp" android:layout_gravity="center_vertical" android:layout_marginStart="-12dp" android:importantForAccessibility="no" android:src="@drawable/rosette" />
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/note_frame" />
+    <LinearLayout android:id="@+id/open" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false" android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="14dp" android:layout_weight="1" android:orientation="vertical" android:paddingVertical="4dp">
+            <TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="Today" android:textColor="@color/text" android:textSize="15dp" />
+            <TextView android:id="@+id/number" android:layout_width="match_parent" android:layout_height="50dp" android:autoSizeMaxTextSize="44dp" android:autoSizeMinTextSize="16dp" android:autoSizeStepGranularity="1dp" android:autoSizeTextType="uniform" android:fontFamily="sans-serif-condensed" android:gravity="center_vertical" android:includeFontPadding="false" android:maxLines="1" android:text="" android:textColor="@color/ink" android:textFontWeight="900" />
+            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+            <TextView android:id="@+id/add" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/button" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:paddingHorizontal="6dp" android:text="Add spending" android:textColor="@color/on_button" android:textFontWeight="700" android:autoSizeMaxTextSize="16dp" android:autoSizeMinTextSize="9dp" android:autoSizeStepGranularity="0.5dp" android:autoSizeTextType="uniform" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rows" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.05" android:gravity="center_vertical" android:orientation="vertical"></LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def tools = rootProject.file('../tools').canonicalPath        // without "..": the test tool refuses such a path
+new File(tools, 'tmp').mkdirs(); new File(tools, 'pictures').mkdirs()
+def key = new Properties()                                    // your own key, never in git. Updates must be signed with the same one
+def keyFile = file("$rootDir/../keys/key.properties")
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'app.daily.notebook'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'app.daily.notebook'      // never change: Android would treat it as another app
+        minSdk 31
+        targetSdk 36
+        versionCode 4                           // higher for every file that is given to the user
+        versionName '0.3.1'
+    }
+    signingConfigs {
+        if (keyFile.exists()) own { storeFile file("$rootDir/../keys/daily.p12"); storeType 'PKCS12'; keyAlias 'daily'; storePassword key.password; keyPassword key.password }
+    }
+    buildTypes {
+        def mine = keyFile.exists() ? signingConfigs.own : signingConfigs.debug       // without it: the key that Android's tools make for this computer
+        release { signingConfig mine; minifyEnabled false }
+        debug { signingConfig mine }
+    }
+    buildFeatures { buildConfig true }
+    lint { checkReleaseBuilds false }           // Android's own checker is not downloaded
+    dependenciesInfo { includeInApk false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources true
+            all {
+                systemProperty 'robolectric.offline', 'true'
+                systemProperty 'robolectric.dependency.dir', "$tools/robolectric"
+                systemProperty 'java.io.tmpdir', "$tools/tmp"
+                systemProperty 'daily.pictures', "$tools/pictures"
+                maxHeapSize '1500m'
+                maxParallelForks = 3                    // test classes side by side
+                testLogging { events 'failed'; exceptionFormat 'full' }
+                dependsOn 'phoneImage'
+            }
+        }
+    }
+}
+
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+
+configurations { phone }
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    phone('org.robolectric:android-all-instrumented:16-robolectric-13921718-2-i7') { transitive = false }
+}
+
+// Android 16 itself, for the checks on this laptop. Not part of the app.
+tasks.register('phoneImage', Copy) { from configurations.phone; into "$tools/robolectric" }

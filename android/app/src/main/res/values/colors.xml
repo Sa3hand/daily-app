@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same colours as in assets/app/app.css -->
+<resources>
+    <color name="page">#C9DDD2</color>
+    <color name="ink">#0B4A43</color>
+    <color name="text">#073430</color>
+    <color name="soft">#24504A</color>
+    <color name="hint">#8C24504A</color>
+    <color name="note_a">#E4EFDF</color>
+    <color name="note_b">#D2E7E3</color>
+    <color name="note_c">#ECDFE0</color>
+    <color name="edge_soft">#8C0B4A43</color>
+    <color name="line">#2F7A6C</color>
+    <color name="engraved">#0B4A43</color>
+    <color name="engraved_red">#A8202C</color>
+    <color name="red">#9C1B28</color>
+    <color name="seal">#A8202C</color>
+    <color name="seal_empty">#66FFFFFF</color>
+    <color name="button">#0B4A43</color>
+    <color name="on_button">#EEF7EE</color>
+</resources>

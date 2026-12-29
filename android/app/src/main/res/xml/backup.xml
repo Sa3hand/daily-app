@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's own backup: the entries, and to the cloud only when the phone can encrypt them. Which copy belongs to this installation (copies.xml) must not come back. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true"><include domain="file" path="book/" /></cloud-backup>
+    <device-transfer><include domain="file" path="book/" /></device-transfer>
+</data-extraction-rules>
